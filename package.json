@@ -11,7 +11,7 @@
     "start": "next start",
     "desktop": "concurrently -k \"npm:start\" \"npm:electron:prod\"",
     "electron:prod": "wait-on tcp:3000 && cross-env ELECTRON_URL=http://localhost:3000 electron .",
-    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:win": "npm run build && electron-builder --win nsis --publish never",
     "lint": "eslint ."
   },
   "build": {
