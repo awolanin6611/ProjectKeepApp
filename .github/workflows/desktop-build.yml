@@ -7,6 +7,9 @@ on:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -38,3 +41,16 @@ jobs:
             release/*.exe
             release/*.yml
           if-no-files-found: error
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-build-${{ github.run_number }}
+          name: ProjectKeep Desktop Build ${{ github.run_number }}
+          body: |
+            Automated desktop build from commit ${{ github.sha }}.
+            Includes Windows installer output.
+          files: |
+            release/*.exe
+            release/*.yml
+            release/*.blockmap
